@@ -18,8 +18,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useActionState } from "react";
 import { FormState } from "@/validations/auth";
-// import { useActionState } from "react";
-// import { type FormState } from "@/validations/auth";
 import { FormError } from "./form-error";
 
 const styles = {

@@ -1,8 +1,8 @@
 "use server"
 
 import z from "zod"
-import { registerUserService } from "@/lib/strapi"
-import { FormState, SignupFormSchema } from "@/validations/auth"
+import { loginUserService, registerUserService } from "@/lib/strapi"
+import { FormState, SigninFormSchema, SignupFormSchema } from "@/validations/auth"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 
@@ -15,8 +15,6 @@ const cookieConfig = {
 }
 
 export async function registerUserAction(prevState: FormState, formData: FormData): Promise<FormState> {
-  console.log('Hello from Register User Action')
-
   const fields = {
     username: formData.get('username') as string,
     password: formData.get('password') as string,
@@ -52,6 +50,47 @@ export async function registerUserAction(prevState: FormState, formData: FormDat
   }
 
   console.log('Registration successful:', response)
+
+  const cookieStore = await cookies()
+  cookieStore.set('jwt', response.jwt, cookieConfig)
+  redirect('/dashboard')
+}
+
+export async function loginUserAction(prevState: FormState, formData: FormData): Promise<FormState> {
+  const fields = {
+    identifier: formData.get('identifier') as string,
+    password: formData.get('password') as string,
+  }
+
+  const validatedFields = SigninFormSchema.safeParse(fields)
+
+  if (!validatedFields.success) {
+    const flattenedErrors = z.flattenError(validatedFields.error)
+
+    console.log("Validation errors:", flattenedErrors.fieldErrors)
+
+    return {
+      success: false,
+      message: "Validation error",
+      strapiErrors: null,
+      zodErrors: flattenedErrors.fieldErrors,
+      data: fields
+    }
+  }
+
+  const response = await loginUserService(validatedFields.data)
+
+  if (!response || response.error) {
+    return {
+      success: false,
+      message: "Login error",
+      strapiErrors: response?.error,
+      zodErrors: null,
+      data: fields
+    }
+  }
+
+  console.log('Login successful:', response)
 
   const cookieStore = await cookies()
   cookieStore.set('jwt', response.jwt, cookieConfig)

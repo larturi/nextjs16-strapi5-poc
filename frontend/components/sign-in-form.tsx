@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { actions } from "@/actions";
+
 import {
   CardTitle,
   CardDescription,
@@ -14,6 +16,9 @@ import {
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { FormState } from "@/validations/auth";
+import { useActionState } from "react";
+import { FormError } from "./form-error";
 
 const styles = {
   container: "w-full max-w-md",
@@ -27,10 +32,29 @@ const styles = {
   link: "ml-2 text-pink-500",
 };
 
+const INITIAL_STATE: FormState = {
+  success: undefined,
+  message: undefined,
+  strapiErrors: null,
+  zodErrors: null,
+  data: {
+    username: "",
+    email: "",
+    password: "",
+  },
+};
+
 export function SigninForm() {
+  const [formState, formAction] = useActionState(
+    actions.auth.loginUserAction,
+    INITIAL_STATE
+  );
+
+  console.log(formState);
+
   return (
     <div className={styles.container}>
-      <form>
+      <form action={formAction}>
         <Card>
           <CardHeader className={styles.header}>
             <CardTitle className={styles.title}>Sign In</CardTitle>
@@ -46,7 +70,9 @@ export function SigninForm() {
                 name="identifier"
                 type="text"
                 placeholder="username or email"
+                defaultValue={formState.data?.identifier ?? ""}
               />
+              <FormError error={formState.zodErrors?.identifier} />
             </div>
             <div className={styles.fieldGroup}>
               <Label htmlFor="password">Password</Label>
@@ -55,7 +81,9 @@ export function SigninForm() {
                 name="password"
                 type="password"
                 placeholder="password"
+                defaultValue={formState.data?.password ?? ""}
               />
+              <FormError error={formState.zodErrors?.password} />
             </div>
           </CardContent>
           <CardFooter className={styles.footer}>

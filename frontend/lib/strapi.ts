@@ -34,18 +34,18 @@ export async function getHomePage() {
 }
 
 export async function getStrapiData(url: string) {
-    try {
-        const response = await fetch(`${STRAPI_API_URL}${url}`)
+  try {
+    const response = await fetch(`${STRAPI_API_URL}${url}`)
 
-        if (!response.ok) {
-            throw new Error("Network response was not ok")
-        }
-
-        return await response.json()
-    } catch {
-        console.error("Error fetching from Strapi")
-        return null
+    if (!response.ok) {
+      throw new Error("Network response was not ok")
     }
+
+    return await response.json()
+  } catch {
+    console.error("Error fetching from Strapi")
+    return null
+  }
 }
 
 export async function registerUserService(userData: object) {
@@ -70,7 +70,7 @@ export async function registerUserService(userData: object) {
 }
 
 export async function loginUserService(userData: object) {
-  const url = `${STRAPI_API_URL}/api/auth/local/login`
+  const url = `${STRAPI_API_URL}/api/auth/local`
 
   try {
     const response = await fetch(url, {
