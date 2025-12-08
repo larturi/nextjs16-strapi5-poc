@@ -32,3 +32,17 @@ pnpm install
 
 pnpm run dev
 ```
+
+### Notes
+
+#### Deploy Strapi
+
+- Para deploy en prod se recomienda Strapi Cloud que tiene tier gratuito.
+- Al momento de crear la instancia en Strapi Cloud, recordar indicar que use el path backend-strapi
+- Luego de crear la instancia en Strapi Cloud (en base al repo github), hay que crear un `transfer token` desde Strapi Cloud para transferir el contenido creado desde local:
+  - `pnpm strapi transfer`
+
+#### Deploy Vercel
+
+- Para el deploy en vercel referenciar el path `frontend`
+- Recordar agregar la variable de entorno `NEXT_PUBLIC_STRAPI_API_URL`
