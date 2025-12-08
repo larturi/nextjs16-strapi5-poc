@@ -61,7 +61,7 @@ export async function registerUserService(userData: object) {
     })
 
     const data = await response.json()
-    console.log(data)
+    // console.log(data)
     return data
   } catch (error) {
     console.error("Error registering user:", error)
@@ -82,7 +82,7 @@ export async function loginUserService(userData: object) {
     })
 
     const data = await response.json()
-    console.log(data)
+    // console.log(data)
     return data
   } catch (error) {
     console.error("Error logging in user:", error)

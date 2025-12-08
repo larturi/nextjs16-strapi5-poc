@@ -20,6 +20,8 @@ cd backend-strapi
 
 pnpm install
 
+pnpm approve-builds
+
 pnpm run develop
 ```
 
@@ -34,6 +36,10 @@ pnpm run dev
 ```
 
 ### Notes
+
+#### Strapi
+
+- Desde /admin/settings/users-permissions/roles se debe configurar que apis son publicas
 
 #### Deploy Strapi
 

@@ -26,7 +26,7 @@ export async function registerUserAction(prevState: FormState, formData: FormDat
   if (!validatedFields.success) {
     const flattenedErrors = z.flattenError(validatedFields.error)
 
-    console.log("Validation errors:", flattenedErrors.fieldErrors)
+    console.error("Validation errors:", flattenedErrors.fieldErrors)
 
     return {
       success: false,
@@ -49,7 +49,7 @@ export async function registerUserAction(prevState: FormState, formData: FormDat
     }
   }
 
-  console.log('Registration successful:', response)
+  console.info('Registration successful:', response)
 
   const cookieStore = await cookies()
   cookieStore.set('jwt', response.jwt, cookieConfig)
@@ -67,7 +67,7 @@ export async function loginUserAction(prevState: FormState, formData: FormData):
   if (!validatedFields.success) {
     const flattenedErrors = z.flattenError(validatedFields.error)
 
-    console.log("Validation errors:", flattenedErrors.fieldErrors)
+    console.error("Validation errors:", flattenedErrors.fieldErrors)
 
     return {
       success: false,
@@ -90,7 +90,7 @@ export async function loginUserAction(prevState: FormState, formData: FormData):
     }
   }
 
-  console.log('Login successful:', response)
+  console.info('Login successful:', response)
 
   const cookieStore = await cookies()
   cookieStore.set('jwt', response.jwt, cookieConfig)
