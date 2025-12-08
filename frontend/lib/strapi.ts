@@ -1,5 +1,6 @@
 import qs from 'qs'
 import { cacheLife } from 'next/cache'
+import { th } from 'zod/locales'
 
 export const STRAPI_API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://localhost:1337"
 
@@ -45,4 +46,46 @@ export async function getStrapiData(url: string) {
         console.error("Error fetching from Strapi")
         return null
     }
+}
+
+export async function registerUserService(userData: object) {
+  const url = `${STRAPI_API_URL}/api/auth/local/register`
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData),
+    })
+
+    const data = await response.json()
+    console.log(data)
+    return data
+  } catch (error) {
+    console.error("Error registering user:", error)
+    throw error
+  }
+}
+
+export async function loginUserService(userData: object) {
+  const url = `${STRAPI_API_URL}/api/auth/local/login`
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData),
+    })
+
+    const data = await response.json()
+    console.log(data)
+    return data
+  } catch (error) {
+    console.error("Error logging in user:", error)
+    throw error
+  }
 }

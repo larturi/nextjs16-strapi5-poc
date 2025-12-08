@@ -20,7 +20,7 @@ import { useActionState } from "react";
 import { FormState } from "@/validations/auth";
 // import { useActionState } from "react";
 // import { type FormState } from "@/validations/auth";
-// import { FormError } from "./form-error";
+import { FormError } from "./form-error";
 
 const styles = {
   container: "w-full max-w-md",
@@ -72,9 +72,9 @@ export function SignupForm() {
                 name="username"
                 type="text"
                 placeholder="username"
-                // defaultValue={formState.data?.username ?? ""}
+                defaultValue={formState.data?.username ?? ""}
               />
-              {/* <FormError error={formState.zodErrors?.username} /> */}
+              <FormError error={formState.zodErrors?.username} />
             </div>
             <div className={styles.fieldGroup}>
               <Label htmlFor="email">Email</Label>
@@ -83,9 +83,9 @@ export function SignupForm() {
                 name="email"
                 type="email"
                 placeholder="name@example.com"
-                // defaultValue={formState.data?.email ?? ""}
+                defaultValue={formState.data?.email ?? ""}
               />
-              {/* <FormError error={formState.zodErrors?.email} /> */}
+              <FormError error={formState.zodErrors?.email} />
             </div>
             <div className={styles.fieldGroup}>
               <Label htmlFor="password">Password</Label>
@@ -94,18 +94,18 @@ export function SignupForm() {
                 name="password"
                 type="password"
                 placeholder="password"
-                // defaultValue={formState.data?.password ?? ""}
+                defaultValue={formState.data?.password ?? ""}
               />
-              {/* <FormError error={formState.zodErrors?.password} /> */}
+              <FormError error={formState.zodErrors?.password} />
             </div>
           </CardContent>
           <CardFooter className={styles.footer}>
             <Button className={styles.button}>Sign Up</Button>
-            {/* {formState.strapiErrors && (
+            {formState.strapiErrors && (
               <p className="text-pink-500 text-xs italic mt-1 py-2">
                 {formState.strapiErrors.message}
               </p>
-            )} */}
+            )}
           </CardFooter>
         </Card>
         <div className={styles.prompt}>

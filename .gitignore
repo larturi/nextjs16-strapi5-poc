@@ -1,0 +1,7 @@
+.DS_Store
+.vscode
+
+frontend/.env.local
+frontend/node_modules
+backend-strapi/.env
+backend-strapi/node_modules
